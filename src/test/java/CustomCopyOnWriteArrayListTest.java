@@ -46,4 +46,21 @@ class CustomCopyOnWriteArrayListTest {
         assertEquals(11, list.size());
         assertEquals(10, list.get(10));
     }
+
+    @Test
+    void removeFromMiddleShiftsRemainingElements() {
+        CustomCopyOnWriteArrayList<String> list = new CustomCopyOnWriteArrayList<>();
+        list.add("first");
+        list.add("removed");
+        list.add("third");
+
+        list.remove(1);
+
+        assertEquals(2, list.size());
+        assertEquals("first", list.get(0));
+        assertEquals("third", list.get(1));
+
+        list.add("fourth");
+        assertEquals("fourth", list.get(2));
+    }
 }

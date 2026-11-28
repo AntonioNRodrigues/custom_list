@@ -2,10 +2,16 @@ plugins {
     id 'java'
 }
 
-group 'com.custom.hashmap'
-version '1.0-SNAPSHOT'
+group = 'com.custom.hashmap'
+version = '1.0-SNAPSHOT'
 
-sourceCompatibility = '23'
+java {
+    sourceCompatibility = '25'
+    targetCompatibility = '25'
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(25)
+    }
+}
 
 repositories {
     mavenCentral()
@@ -18,8 +24,10 @@ tasks.withType(JavaCompile) {
 
 
 dependencies {
-    // JUnit 5 dependency for testing
-    testImplementation 'org.junit.jupiter:junit-jupiter:5.8.2'
+    // JUnit 5 dependencies for testing
+    testImplementation platform('org.junit:junit-bom:5.14.5')
+    testImplementation 'org.junit.jupiter:junit-jupiter'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
 }
 
 test {

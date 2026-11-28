@@ -46,4 +46,20 @@ class CustomArrayListTest {
         assertEquals(11, list.size());
         assertEquals(10, list.get(10));
     }
+
+    @Test
+    void removeFromMiddleShiftsRemainingElements() {
+        CustomArrayList<String> list = new CustomArrayList<>();
+        list.add("first");
+        list.add("removed");
+        list.add("third");
+
+        assertEquals("removed", list.remove(1));
+        assertEquals(2, list.size());
+        assertEquals("first", list.get(0));
+        assertEquals("third", list.get(1));
+
+        list.add("fourth");
+        assertEquals("fourth", list.get(2));
+    }
 }

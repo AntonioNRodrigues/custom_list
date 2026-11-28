@@ -46,4 +46,20 @@ class CustomVectorTest {
         assertEquals(11, vector.size());
         assertEquals(10, vector.get(10));
     }
+
+    @Test
+    void removeFromMiddleShiftsRemainingElements() {
+        CustomVector<String> vector = new CustomVector<>(2, 2);
+        vector.add("first");
+        vector.add("removed");
+        vector.add("third");
+
+        assertEquals("removed", vector.remove(1));
+        assertEquals(2, vector.size());
+        assertEquals("first", vector.get(0));
+        assertEquals("third", vector.get(1));
+
+        vector.add("fourth");
+        assertEquals("fourth", vector.get(2));
+    }
 }

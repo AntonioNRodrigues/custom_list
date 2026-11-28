@@ -58,4 +58,34 @@ class CustomLinkedListTest {
         assertEquals(2, list.size());
         assertEquals(2, list.get(1));
     }
+
+    @Test
+    void removeHeadLeavesRemainingElementsTraversable() {
+        CustomLinkedList<Integer> list = new CustomLinkedList<>();
+        list.add(1);
+        list.add(2);
+        list.add(3);
+
+        assertEquals(1, list.remove(0));
+        assertEquals(2, list.size());
+        assertEquals(2, list.get(0));
+        assertEquals(3, list.get(1));
+
+        assertEquals(2, list.remove(0));
+        assertEquals(3, list.get(0));
+    }
+
+    @Test
+    void removeTailAllowsAppendingAfterRemoval() {
+        CustomLinkedList<Integer> list = new CustomLinkedList<>();
+        list.add(1);
+        list.add(2);
+        list.add(3);
+
+        assertEquals(3, list.remove(2));
+        list.add(4);
+
+        assertEquals(3, list.size());
+        assertEquals(4, list.get(2));
+    }
 }
