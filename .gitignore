@@ -23,9 +23,5 @@
 hs_err_pid*
 replay_pid*
 
-# Gradle
-.gradle/
-build/
-
-# Gradle wrapper
-!gradle/wrapper/gradle-wrapper.jar
+# Maven
+target/
