@@ -13,16 +13,10 @@ This project demonstrates the implementation of various custom list types in Jav
 
 ## Build and Test
 
-The project uses the Gradle wrapper (Gradle 9.1.0), so a separate Gradle installation is not required. Make sure JDK 25 is available on `JAVA_HOME` or `PATH`, then run:
+The project uses Maven. Make sure JDK 25 is available on `JAVA_HOME` or `PATH`, then run:
 
 ```bash
-./gradlew clean test --warning-mode all
-```
-
-On Windows, use `gradlew.bat` instead:
-
-```cmd
-gradlew.bat clean test --warning-mode all
+mvn clean test
 ```
 
 ## Temporal Complexity
